@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "CNY Price Converter",
+  "description": "Shows converted USD prices below CNY prices on supported e-commerce sites.",
+  "version": "1.0.0",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "*://*.taobao.com/*",
+    "*://*.tmall.com/*",
+    "*://*.1688.com/*",
+    "*://*.pinduoduo.com/*",
+    "*://*.shein.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.taobao.com/*",
+        "*://*.tmall.com/*",
+        "*://*.1688.com/*",
+        "*://*.pinduoduo.com/*",
+        "*://*.shein.com/*"
+      ],
+      "js": [
+        "utils/storage.js",
+        "utils/currency.js",
+        "utils/dom.js",
+        "sites/taobao.js",
+        "sites/tmall.js",
+        "sites/1688.js",
+        "sites/pinduoduo.js",
+        "sites/shein.js",
+        "content.js"
+      ],
+      "css": ["styles/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}
