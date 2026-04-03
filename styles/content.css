@@ -1,0 +1,28 @@
+.cnyusd-converted-price {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82em;
+  font-weight: 500;
+  color: rgba(55, 65, 81, 0.85);
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.cnyusd-price-wrapper {
+  position: relative;
+}
+
+.cnyusd-converted-price.is-hover-mode {
+  opacity: 0;
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+  transition: opacity 0.18s ease;
+}
+
+.cnyusd-price-wrapper:hover .cnyusd-converted-price.is-hover-mode,
+*:hover > .cnyusd-converted-price.is-hover-mode {
+  opacity: 1;
+  max-height: 2.5em;
+  margin-top: 2px;
+}
